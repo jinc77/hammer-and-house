@@ -6,7 +6,7 @@ import { scoreEnd, distToButton } from './physics.js';
 
 export const VIEW = { w: 1280, h: 720 };
 // Sheet occupies the middle band; scoreboard above, controls below.
-const SHEET_PX = { x0: 46, x1: 1234, yMid: 368, pxPerM: 33.5 };
+const SHEET_PX = { x0: 46, x1: 1234, yMid: 362, pxPerM: 43 };
 export function toPx(x, y) {
   return {
     x: SHEET_PX.x0 + (x / 35.4) * (SHEET_PX.x1 - SHEET_PX.x0),
@@ -214,21 +214,13 @@ function drawScoreboard(ctx, game) {
     const left = MATCH.stonesPerEnd - game.thrown[ti];
     for (let i = 0; i < MATCH.stonesPerEnd; i++) {
       ctx.fillStyle = i < left ? team.color : 'rgba(255,255,255,0.14)';
-      ctx.beginPath(); ctx.arc(852 + i * 19, 124 + ti * 0, 6.5, 0, 7); ctx.fill();
-      if (ti === 1) { /* second row drawn below via offset */ }
+      ctx.beginPath(); ctx.arc(852 + ti * 168 + i * 19, 124, 6.5, 0, 7); ctx.fill();
     }
-    if (ti === 0) ctx.translate(0, 0);
   });
-  // second team's stones on their own row
-  const left1 = MATCH.stonesPerEnd - game.thrown[1];
-  for (let i = 0; i < MATCH.stonesPerEnd; i++) {
-    ctx.fillStyle = i < left1 ? TEAMS[1].color : 'rgba(255,255,255,0.14)';
-    ctx.beginPath(); ctx.arc(1010 + i * 19, 124, 6.5, 0, 7); ctx.fill();
-  }
 }
 
 function drawHouseInset(ctx, game) {
-  const cx = 1128, cy = 612, R = 86;
+  const cx = 1136, cy = 604, R = 72;
   panel(ctx, cx - R - 14, cy - R - 26, (R + 14) * 2, (R + 14) * 2 + 12, 'HOUSE CLOSE-UP');
   const ringColors = ['#2f7fd0', '#f4f8fb', '#e5484d', '#f4f8fb'];
   SHEET.houseR.slice().reverse().forEach((r, i) => {
@@ -269,11 +261,11 @@ export function render(ctx, game, time) {
   drawHouseInset(ctx, game);
   // Live count readout.
   ctx.textAlign = 'left'; ctx.font = '700 17px system-ui, sans-serif';
-  ctx.fillStyle = team === -1 ? '#9fc6e8' : TEAMS[team].light;
   const countText = team === -1 ? 'House is empty — first stone in counts' :
     `${TEAMS[team].name} counting ${points} · closest ${distToButton(counting[0]).toFixed(2)} m from the button`;
-  panel(ctx, 46, 566, 560, 44);
-  ctx.fillText(countText, 64, 594);
+  panel(ctx, 46, 492, 620, 42);
+  ctx.fillStyle = team === -1 ? '#9fc6e8' : TEAMS[team].light;
+  ctx.fillText(countText, 64, 519);
   if (game.banner) {
     ctx.fillStyle = 'rgba(8,16,28,0.82)';
     ctx.beginPath(); ctx.roundRect(340, 300, 600, 92, 16); ctx.fill();

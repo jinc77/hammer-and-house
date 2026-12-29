@@ -297,7 +297,7 @@ function frame(now) {
       finishShot();
     }
   }
-  for (const t of game.trail) t.life -= dt * 0.55;
+  for (const t of game.trail) t.life -= dt * 0.3;
   game.trail = game.trail.filter((t) => t.life > 0);
   if (game.phase === 'endBanner') {
     game.bannerTimer -= dt;

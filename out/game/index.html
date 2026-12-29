@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hammer &amp; House — a curling match</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0c1624;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #eef6fc; }
+  #stage { position: fixed; inset: 0; display: grid; place-items: center; }
+  #wrap { position: relative; }
+  canvas { display: block; border-radius: 14px; box-shadow: 0 18px 60px rgba(0,0,0,.55); }
+  #hud { position: absolute; left: 46px; bottom: 18px; display: flex; gap: 10px; align-items: stretch; }
+  .card { background: rgba(10,20,34,.9); border: 1px solid rgba(140,190,230,.35);
+    border-radius: 12px; padding: 10px 14px; }
+  .card h2 { margin: 0 0 6px; font-size: 11px; letter-spacing: .14em; color: #9fc6e8; }
+  button { background: #1d3a57; color: #eef6fc; border: 1px solid rgba(140,190,230,.4);
+    border-radius: 8px; padding: 7px 12px; font: 600 14px system-ui, sans-serif; cursor: pointer; }
+  button:hover { background: #28507a; }
+  button.active { background: #ffd166; color: #22303f; border-color: #ffd166; }
+  button:disabled { opacity: .45; cursor: default; }
+  #throwBtn { background: #e5484d; border-color: #ff8a80; font-size: 16px; padding: 10px 20px; }
+  #throwBtn:hover { background: #f25c61; }
+  #powerWrap { width: 190px; }
+  #powerBar { height: 14px; border-radius: 7px; background: rgba(255,255,255,.12); overflow: hidden; }
+  #powerFill { height: 100%; width: 0%; border-radius: 7px;
+    background: linear-gradient(90deg, #57c785, #ffd166 62%, #e5484d); transition: width .03s linear; }
+  #hint { position: absolute; left: 46px; bottom: 112px; max-width: 560px; font-size: 15px;
+    color: #d7e9f7; text-shadow: 0 1px 6px rgba(0,0,0,.8); }
+  #menu { position: absolute; inset: 0; display: grid; place-items: center;
+    background: rgba(6,12,22,.55); border-radius: 14px; }
+  #menu .box { text-align: center; background: rgba(10,20,34,.94); padding: 34px 48px;
+    border-radius: 18px; border: 1px solid rgba(255,209,102,.45); max-width: 620px; }
+  #menu h1 { margin: 0 0 4px; font-size: 46px; letter-spacing: .02em; }
+  #menu h1 span { color: #ffd166; }
+  #menu p { color: #c7dcee; line-height: 1.55; margin: 8px 0 18px; }
+  #menu .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+  .hidden { display: none !important; }
+  kbd { background: rgba(255,255,255,.14); border-radius: 4px; padding: 1px 6px; font-size: 12px; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="wrap">
+  <canvas id="game" width="1280" height="720"
+    aria-label="Hammer and House: a top-down curling game. Aim with the mouse, set curl with A and D, hold to charge weight, release to throw, sweep with the mouse or S."></canvas>
+  <div id="hint"></div>
+  <div id="hud">
+    <div class="card"><h2>SHOT CALL</h2>
+      <button data-call="guard">Guard</button>
+      <button data-call="draw" class="active">Draw</button>
+      <button data-call="takeout">Takeout</button>
+    </div>
+    <div class="card"><h2>HANDLE (CURL)</h2>
+      <button id="curlL">⟲ In-turn</button>
+      <button id="curlR">Out-turn ⟳</button>
+    </div>
+    <div class="card" id="powerWrap"><h2>WEIGHT — HOLD &amp; RELEASE</h2>
+      <div id="powerBar"><div id="powerFill"></div></div>
+    </div>
+    <button id="throwBtn">Hold to throw</button>
+    <div class="card"><h2>MATCH</h2>
+      <button id="newBtn">New match</button>
+      <button id="soundBtn">Sound on</button>
+    </div>
+  </div>
+  <div id="menu">
+    <div class="box">
+      <h1>HAMMER <span>&amp;</span> HOUSE</h1>
+      <p>Four ends, eight stones a side, last-stone advantage on the line.
+         Aim with the mouse, call your shot, set the handle with <kbd>A</kbd>/<kbd>D</kbd>,
+         hold <kbd>Space</kbd> or the mouse to charge weight, release to deliver —
+         then sweep like you mean it: scrub the mouse or hold <kbd>S</kbd> to carry the stone
+         farther and hold its line.</p>
+      <div class="row">
+        <button data-mode="ai" data-diff="0">vs Skip · Club</button>
+        <button data-mode="ai" data-diff="1">vs Skip · Provincial</button>
+        <button data-mode="ai" data-diff="2">vs Skip · Champion</button>
+        <button data-mode="2p" data-diff="1">Two players</button>
+      </div>
+    </div>
+  </div>
+</div></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
