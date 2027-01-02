@@ -11,7 +11,7 @@ export function speedOf(s) { return Math.hypot(s.vx, s.vy); }
 
 // Advance every stone by dt seconds. sweep is 0..1 (how hard the sweepers
 // are working on the delivered stone). Returns collision events for sound.
-export function stepStones(stones, dt, sweep, delivered) {
+export function stepStones(stones, dt, sweep, delivered, iceFactor = 1) {
   const events = [];
   const sub = Math.max(1, Math.ceil(dt / (1 / 240)));
   const h = dt / sub;
@@ -21,7 +21,7 @@ export function stepStones(stones, dt, sweep, delivered) {
       const sp = speedOf(s);
       if (sp <= PHYSICS.stopSpeed) { s.vx = 0; s.vy = 0; s.moving = false; continue; }
       const sweeping = s === delivered && sweep > 0.05;
-      const friction = PHYSICS.friction * (sweeping ? 1 - (1 - PHYSICS.sweepFriction) * sweep : 1);
+      const friction = PHYSICS.friction * iceFactor * (sweeping ? 1 - (1 - PHYSICS.sweepFriction) * sweep : 1);
       // Curl: lateral acceleration perpendicular to travel, stronger as the
       // stone slows (the classic late break), calmed by sweeping.
       const curlScale = PHYSICS.curl * s.spin * (0.35 + 1.5 / (1 + sp)) * (sweeping ? 1 - 0.55 * sweep : 1);
@@ -74,7 +74,7 @@ export function anyMoving(stones) { return stones.some((s) => s.moving && !s.out
 
 // Simulate a delivery without touching the real stones; used for the dotted
 // aim line and by the AI skip to weigh shot options.
-export function simulate(stones, team, angle, speed, spin, sweepPlan = 0) {
+export function simulate(stones, team, angle, speed, spin, sweepPlan = 0, iceFactor = 1) {
   const clones = stones.filter((s) => !s.out).map((s) => ({ ...s, vx: 0, vy: 0, moving: false }));
   const stone = makeStone(team, SHEET.hackX, 0);
   stone.vx = Math.cos(angle) * speed;
@@ -84,7 +84,7 @@ export function simulate(stones, team, angle, speed, spin, sweepPlan = 0) {
   const path = [{ x: stone.x, y: stone.y }];
   let t = 0;
   while (anyMoving(clones) && t < 30) {
-    stepStones(clones, 1 / 60, sweepPlan, stone);
+    stepStones(clones, 1 / 60, sweepPlan, stone, iceFactor);
     t += 1 / 60;
     if (path.length === 0 || Math.hypot(stone.x - path[path.length - 1].x, stone.y - path[path.length - 1].y) > 0.55) {
       path.push({ x: stone.x, y: stone.y });

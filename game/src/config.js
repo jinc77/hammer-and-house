@@ -21,9 +21,19 @@ export const TEAMS = [
   { id: 0, name: 'Ember', color: '#e5484d', dark: '#8f1d22', light: '#ffb3ab' },
   { id: 1, name: 'Fjord', color: '#2f7fd0', dark: '#174a7d', light: '#a8d4f5' },
 ];
-// Suggested delivery speeds (m/s) for the three classic shot calls.
+// Suggested delivery speeds (m/s) for the four classic shot calls.
 export const SHOT_CALLS = {
   guard: { label: 'Guard', speed: 5.05, aimX: 26.4 },
   draw: { label: 'Draw', speed: 5.42, aimX: 30.5 },
+  freeze: { label: 'Freeze', speed: 5.36, aimX: 30.5 },
   takeout: { label: 'Takeout', speed: 7.1, aimX: 30.5 },
 };
+// The ice changes a little every end: keen ice runs long, heavy ice dies.
+// factor multiplies friction; the aim preview and the AI read the same ice.
+export const ICE_BY_END = [
+  { label: 'Keen ice — stones run long', factor: 0.95 },
+  { label: 'True ice — honest weight', factor: 1.0 },
+  { label: 'Heavy ice — sweep early', factor: 1.06 },
+  { label: 'Keen again — championship ice', factor: 0.96 },
+  { label: 'Extra-end ice — pure and fast', factor: 0.94 },
+];

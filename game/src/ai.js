@@ -17,7 +17,7 @@ function evaluate(stones, team) {
   return value;
 }
 
-export function chooseShot(stones, team, stonesLeft, hasHammer, difficulty, rng) {
+export function chooseShot(stones, team, stonesLeft, hasHammer, difficulty, rng, iceFactor = 1) {
   const candidates = [];
   const opp = stones.filter((s) => !s.out && s.team !== team);
   const inHouse = opp.filter((s) => distToButton(s) <= SHEET.houseR[3] + SHEET.stoneR)
@@ -46,7 +46,7 @@ export function chooseShot(stones, team, stonesLeft, hasHammer, difficulty, rng)
   }
   let best = null;
   for (const c of candidates) {
-    const sim = simulate(stones, team, c.angle, c.speed, c.spin);
+    const sim = simulate(stones, team, c.angle, c.speed * Math.sqrt(iceFactor), c.spin, 0, iceFactor);
     let value = evaluate(sim.stones, team);
     // With hammer and stones running out, protect the house; without, chase.
     if (hasHammer && stonesLeft <= 2 && c.kind === 'guard') value -= 0.4;
@@ -57,7 +57,7 @@ export function chooseShot(stones, team, stonesLeft, hasHammer, difficulty, rng)
   // Execution error by difficulty: club curlers miss, champions mostly don't.
   const err = [0.05, 0.028, 0.013][difficulty] ?? 0.028;
   best.angle += (rng() * 2 - 1) * err * 0.22;
-  best.speed *= 1 + (rng() * 2 - 1) * err;
+  best.speed *= Math.sqrt(iceFactor) * (1 + (rng() * 2 - 1) * err);
   best.spin *= 0.85 + rng() * 0.3;
   return best;
 }
